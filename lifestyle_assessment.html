@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活型態評估量表</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h3 {
+            color: #495057;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed #ced4da;
+        }
+        .question-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            background-color: #ffffff;
+        }
+        .question-group p {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #343a40;
+        }
+        .question-group label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .question-group label:hover {
+            background-color: #e2f2ff;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #007bff;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            background-color: #e6ffec;
+            display: none; /* 初始隱藏 */
+        }
+        #result h2 {
+            color: #28a745;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+        .score-item:last-child {
+            border-bottom: none;
+        }
+        .total-score {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #dc3545;
+            text-align: center;
+            margin: 15px 0;
+        }
+        .recommendation {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #ffe8d4;
+            border-radius: 6px;
+            border-left: 5px solid #ff9500;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            font-size: 1.1em;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🍎 生活型態評估量表問卷 </h1>
+    <p>ℹ️ 請依照過去七天的情況回答問題。</p>
+    
+    <form id="assessmentForm">
+        
+        <h3>一、是/否 題</h3>
+        
+        <script>
+            function createYesNoQuestion(qNum, questionText, scoreYes, scoreNo) {
+                return `
+                    <div class="question-group">
+                        <p>${qNum}. ${questionText}</p>
+                        <label>
+                            <input type="radio" name="q${qNum}" value="${scoreYes}" required> 是
+                        </label>
+                        <label>
+                            <input type="radio" name="q${qNum}" value="${scoreNo}"> 否
+                        </label>
+                    </div>
+                `;
+            }
+        </script>
+        
+        <script>
+            document.write(createYesNoQuestion(1, "我感覺生活有目標", 2, 0));
+            document.write(createYesNoQuestion(2, "我避免油炸食物（以清蒸、水煮為主）", 1, 0));
+            document.write(createYesNoQuestion(3, "我有進行靈性/宗教/民俗活動兩次以上", 2, 0));
+            document.write(createYesNoQuestion(4, "我能夠處理生活中的壓力", 2, 0));
+            document.write(createYesNoQuestion(5, "我有參加團體聚會或活動", 2, 0));
+            document.write(createYesNoQuestion(6, "我有抽菸或電子煙", 0, 5)); // 反向計分
+            document.write(createYesNoQuestion(7, "我和家人朋友相聚或聊天三次以上", 2, 0));
+            document.write(createYesNoQuestion(8, "我睡醒後覺得精神很好", 2, 0));
+            document.write(createYesNoQuestion(9, "我在大自然中待了兩小時以上", 2, 0));
+            document.write(createYesNoQuestion(10, "我覺得有足夠時間照顧自己", 1, 0));
+            document.write(createYesNoQuestion(11, "我有嚼檳榔", 0, 1)); // 反向計分
+            document.write(createYesNoQuestion(12, "我的飲食以原型食物為主", 1, 0));
+        </script>
+
+        <h3>二、多選題</h3>
+
+        <script>
+            function createChoiceQuestion(qNum, questionText, options, scores) {
+                let optionsHtml = '';
+                options.forEach((option, index) => {
+                    optionsHtml += `
+                        <label>
+                            <input type="radio" name="q${qNum}" value="${scores[index]}" required> ${option}
+                        </label>
+                    `;
+                });
+                return `
+                    <div class="question-group">
+                        <p>${qNum}. ${questionText}</p>
+                        ${optionsHtml}
+                    </div>
+                `;
+            }
+        </script>
+        
+        <script>
+            // Q13 肌力訓練
+            document.write(createChoiceQuestion(
+                13, 
+                "過去七天做了幾天肌力訓練？",
+                ["0", "1", "2", "3", "4", "5", "6", "7"],
+                [0, 0, 1, 1, 2, 2, 2, 2]
+            ));
+
+            // Q14 含糖飲料
+            document.write(createChoiceQuestion(
+                14,
+                "過去七天喝了幾杯含糖飲料？",
+                ["少於1", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10+"],
+                [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            ));
+
+            // Q15 酒精 最大單位
+            document.write(createChoiceQuestion(
+                15,
+                "一天最高喝幾單位酒精？（女3↓ 男4↓）",
+                ["少於1", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10+"],
+                [2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0]
+            ));
+
+            // Q16 喝酒平均
+            document.write(createChoiceQuestion(
+                16,
+                "有喝酒的天數中，平均每天幾單位？",
+                ["少於1", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10+"],
+                [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            ));
+
+            // Q17 睡眠小時
+            document.write(createChoiceQuestion(
+                17,
+                "每天大約睡幾小時？",
+                ["少於1","1","2","3","4","5","6","7","8","9","10+"],
+                [0, 0, 0, 0, 0, 3, 3, 5, 5, 5, 5]
+            ));
+
+            // Q18 水果份數
+            document.write(createChoiceQuestion(
+                18,
+                "每天吃幾份水果？",
+                ["少於1","1","2","3","4","5","6","7","8","9","10+"],
+                [0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+            ));
+
+            // Q19 坐著時間
+            document.write(createChoiceQuestion(
+                19,
+                "一天坐著幾小時？",
+                ["少於1","1","2","3","4","5","6","7","8","9","10+"],
+                [3, 3, 3, 1, 1, 1, 0, 0, 0, 0, 0]
+            ));
+
+            // Q20 包裝零食
+            document.write(createChoiceQuestion(
+                20,
+                "一天吃幾包零食？",
+                ["少於1","1","2","3","4","5","6","7","8","9","10+"],
+                [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            ));
+
+            // Q21 蔬菜份數
+            document.write(createChoiceQuestion(
+                21,
+                "每天吃幾份蔬菜？",
+                ["少於1","1","2","3","4","5","6","7","8","9","10+"],
+                [0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+            ));
+
+            // Q22 有氧運動時間
+            document.write(createChoiceQuestion(
+                22,
+                "一週有氧運動累積幾分鐘？",
+                ["<30","30","45","60","90","120","150","180","210","240","270","300",">300"],
+                [0, 1, 1, 2, 3, 3, 4, 5, 5, 5, 5, 5, 5]
+            ));
+        </script>
+
+        <button type="submit">計算我的生活型態分數</button>
+
+    </form>
+
+    <div id="result">
+        <h2>🎉 評估結果</h2>
+        <div id="scores-details"></div>
+        <div class="total-score" id="total-score"></div>
+        <div class="recommendation" id="recommendation"></div>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById('assessmentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const form = e.target;
+        const scores = [];
+        
+        // 收集所有問題的得分
+        for (let i = 1; i <= 22; i++) {
+            const selector = `input[name="q${i}"]:checked`;
+            const selected = form.querySelector(selector);
+            // 由於 HTML 表單的 required 屬性，這裡理論上不會出現 null，但仍做檢查
+            if (selected) {
+                scores.push(parseInt(selected.value));
+            } else {
+                alert(`請回答第 ${i} 題！`);
+                return; // 如果有題目未回答，則停止計算
+            }
+        }
+        
+        // ============================================
+        // 領域總分計算 (使用您提供的 Python 邏輯)
+        // ============================================
+
+        // 領域配分索引 (從 0 開始，對應 scores 陣列)
+        // Q1-Q22 -> scores[0]-scores[21]
+
+        const positive_social = scores[0] + scores[2] + scores[4] + scores[6] + scores[8]; // Q1, Q3, Q5, Q7, Q9
+        const physical_activity = scores[12] + scores[18] + scores[21]; // Q13, Q19, Q22
+        const avoid_harm = scores[5] + scores[10] + scores[14] + scores[15]; // Q6, Q11, Q15, Q16
+        const sleep_stress = scores[3] + scores[7] + scores[9] + scores[16]; // Q4, Q8, Q10, Q17
+        const nutrition = scores[1] + scores[11] + scores[13] + scores[17] + scores[19] + scores[20]; // Q2, Q12, Q14, Q18, Q20, Q21
+
+        const total = positive_social + physical_activity + avoid_harm + sleep_stress + nutrition;
+
+        // ============================================
+        // 結果顯示
+        // ============================================
+
+        let scoresHtml = `
+            <div class="score-item"><span>🌟 正向社會連結</span><span>**${positive_social}** / 10</span></div>
+            <div class="score-item"><span>🏃 身體活動</span><span>**${physical_activity}** / 10</span></div>
+            <div class="score-item"><span>🚭 避免危害物質</span><span>**${avoid_harm}** / 10</span></div>
+            <div class="score-item"><span>😴 睡眠與壓力管理</span><span>**${sleep_stress}** / 10</span></div>
+            <div class="score-item"><span>🥕 營養</span><span>**${nutrition}** / 10</span></div>
+        `;
+
+        let recommendationText = "";
+        if (total <= 20) {
+            recommendationText = "➡️ 😞 **低於平均：** 現在是積極改善健康習慣的好時機！建議從任一領域開始，做出微小的改變。";
+        } else if (total <= 30) {
+            recommendationText = "➡️ 😐 **平均：** 您有一些不錯的習慣，但仍可透過調整細節獲得更高分數。請檢視得分較低的領域進行調整。";
+        } else if (total <= 40) {
+            recommendationText = "➡️ 😃 **非常好：** 您的生活方式很健康！做得很好，可做些微調整讓分數更優秀。";
+        } else {
+            recommendationText = "➡️ 🥳 **優秀：** 恭喜！您的健康生活方式相當優秀，請保持！";
+        }
+
+        document.getElementById('scores-details').innerHTML = scoresHtml;
+        document.getElementById('total-score').innerHTML = `整體生活型態分數：**${total}** / 50`;
+        document.getElementById('recommendation').innerHTML = recommendationText;
+
+        // 顯示結果區塊
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+
+        // 捲動到結果區塊
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
